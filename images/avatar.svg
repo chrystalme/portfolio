@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Malieze Chrys monogram">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#172b4d"/>
+      <stop offset="1" stop-color="#3843a8"/>
+    </linearGradient>
+    <linearGradient id="accentStroke" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <g opacity="0.14" fill="#ffffff">
+    <circle cx="60" cy="60" r="3"/><circle cx="140" cy="60" r="3"/><circle cx="220" cy="60" r="3"/>
+    <circle cx="300" cy="60" r="3"/><circle cx="380" cy="60" r="3"/><circle cx="460" cy="60" r="3"/>
+    <circle cx="540" cy="60" r="3"/><circle cx="60" cy="140" r="3"/><circle cx="60" cy="220" r="3"/>
+    <circle cx="60" cy="300" r="3"/><circle cx="60" cy="380" r="3"/><circle cx="60" cy="460" r="3"/>
+    <circle cx="60" cy="540" r="3"/><circle cx="540" cy="140" r="3"/><circle cx="540" cy="220" r="3"/>
+    <circle cx="540" cy="300" r="3"/><circle cx="540" cy="380" r="3"/><circle cx="540" cy="460" r="3"/>
+    <circle cx="540" cy="540" r="3"/><circle cx="140" cy="540" r="3"/><circle cx="220" cy="540" r="3"/>
+    <circle cx="300" cy="540" r="3"/><circle cx="380" cy="540" r="3"/><circle cx="460" cy="540" r="3"/>
+  </g>
+  <circle cx="300" cy="296" r="150" fill="none" stroke="url(#accentStroke)" stroke-width="2.5" opacity="0.55"/>
+  <text x="300" y="330" font-family="Segoe UI, system-ui, sans-serif" font-size="132" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="6">MC</text>
+  <text x="300" y="512" font-family="Segoe UI, system-ui, sans-serif" font-size="26" font-weight="400" fill="#cbd5e1" text-anchor="middle" letter-spacing="8">MALIEZE CHRYS</text>
+</svg>
