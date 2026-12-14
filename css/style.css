@@ -8823,8 +8823,10 @@ nav-logo {
     margin: 0 auto; }
   .article img {
     width: 50%;
+    height: 100%;
     margin: 0;
-    border-radius: 10px 0 0 10px; }
+    border-radius: 10px 0 0 10px;
+    object-fit: cover; }
   .article:nth-child(even) {
     flex-direction: row-reverse; }
   .article:nth-child(even) img {
