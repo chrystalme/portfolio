@@ -8821,9 +8821,11 @@ nav-logo {
     width: 100%;
     max-width: 1200px;
     margin: 0 auto; }
+  .article {
+    align-items: stretch; }
   .article img {
     width: 50%;
-    height: 100%;
+    align-self: stretch;
     margin: 0;
     border-radius: 10px 0 0 10px;
     object-fit: cover; }
@@ -8833,6 +8835,26 @@ nav-logo {
     border-radius: 0 10px 10px 0; }
   .article .project-details {
     padding: 1.5rem 1.75rem; }
+  .article .title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem; }
+  .article .title-row .header {
+    margin-bottom: 0; }
+  .article .title-github {
+    color: #172b4d;
+    font-size: 1.4rem; }
+    .article .title-github:hover {
+      color: #3843a8; }
+  .top_section {
+    max-width: 1200px;
+    margin: 0 auto; }
+  footer .footer_top,
+  footer .footer_bottom {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto; }
 }
 
 /*# sourceMappingURL=style.css.map */
