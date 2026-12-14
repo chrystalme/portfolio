@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Med-Council project cover">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#134e4a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.45" r="0.5">
+      <stop offset="0" stop-color="#2dd4bf" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <rect width="1200" height="900" fill="url(#glow)"/>
+  <g stroke="#2dd4bf" fill="none" stroke-width="7">
+    <rect x="525" y="330" width="42" height="150" rx="8"/>
+    <rect x="579" y="318" width="42" height="174" rx="8"/>
+    <rect x="633" y="342" width="42" height="126" rx="8"/>
+  </g>
+  <g fill="#2dd4bf" opacity="0.75">
+    <circle cx="420" cy="330" r="9"/><circle cx="780" cy="330" r="9"/>
+    <circle cx="420" cy="486" r="9"/><circle cx="780" cy="486" r="9"/>
+  </g>
+  <g stroke="#2dd4bf" stroke-width="4" fill="none" opacity="0.6">
+    <path d="M429 330 H525"/><path d="M675 330 H771"/>
+    <path d="M429 486 H525"/><path d="M675 486 H771"/>
+  </g>
+  <text x="600" y="640" font-family="Segoe UI, system-ui, sans-serif" font-size="64" font-weight="300" fill="#ffffff" text-anchor="middle" letter-spacing="4">MED-COUNCIL</text>
+  <text x="600" y="694" font-family="Segoe UI, system-ui, sans-serif" font-size="30" font-weight="400" fill="#99f6e4" text-anchor="middle" letter-spacing="7">AI AGENTIC RAG · DIAGNOSIS</text>
+</svg>

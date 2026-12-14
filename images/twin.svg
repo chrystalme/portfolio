@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="AI Twin project cover">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#2e1065"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.45" r="0.5">
+      <stop offset="0" stop-color="#a78bfa" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <rect width="1200" height="900" fill="url(#glow)"/>
+  <path d="M430 446 h180 v110 a14 14 0 0 1 -14 14 h-96 l-52 44 v-44 h-18 a14 14 0 0 1 -14 -14 v-96 a14 14 0 0 1 14 -14 z"
+        fill="none" stroke="#a78bfa" stroke-width="6"/>
+  <path d="M640 412 h150 v110 a14 14 0 0 1 -14 14 h-92 l-52 44 v-44 h-30 a14 14 0 0 1 -14 -14 v-96 a14 14 0 0 1 14 -14 z"
+        fill="#a78bfa" opacity="0.45"/>
+  <circle cx="516" cy="501" r="8" fill="#a78bfa"/>
+  <circle cx="566" cy="501" r="8" fill="#a78bfa"/>
+  <circle cx="742" cy="467" r="8" fill="#ede9fe"/>
+  <circle cx="792" cy="467" r="8" fill="#ede9fe"/>
+  <text x="600" y="640" font-family="Segoe UI, system-ui, sans-serif" font-size="64" font-weight="300" fill="#ffffff" text-anchor="middle" letter-spacing="4">AI TWIN</text>
+  <text x="600" y="694" font-family="Segoe UI, system-ui, sans-serif" font-size="30" font-weight="400" fill="#ddd6fe" text-anchor="middle" letter-spacing="7">A DIGITAL VERSION OF ME</text>
+</svg>

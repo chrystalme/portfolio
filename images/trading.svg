@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="AI trading agency project cover">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#052e16"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.45" r="0.5">
+      <stop offset="0" stop-color="#34d399" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <rect width="1200" height="900" fill="url(#glow)"/>
+  <g>
+    <rect x="480" y="430" width="42" height="120" rx="6" fill="#34d399"/>
+    <rect x="540" y="404" width="42" height="150" rx="6" fill="#065f46"/>
+    <rect x="600" y="344" width="42" height="210" rx="6" fill="#34d399"/>
+    <rect x="660" y="398" width="42" height="156" rx="6" fill="#065f46"/>
+    <rect x="720" y="416" width="42" height="136" rx="6" fill="#34d399"/>
+  </g>
+  <path d="M480 578 h282" stroke="#34d399" stroke-width="5" opacity="0.7"/>
+  <text x="600" y="650" font-family="Segoe UI, system-ui, sans-serif" font-size="64" font-weight="300" fill="#ffffff" text-anchor="middle" letter-spacing="4">AI TRADING AGENCY</text>
+  <text x="600" y="704" font-family="Segoe UI, system-ui, sans-serif" font-size="30" font-weight="400" fill="#a7f3d0" text-anchor="middle" letter-spacing="7">QUANT PIPELINE · LLM AGENTS</text>
+</svg>
