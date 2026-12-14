@@ -19,6 +19,7 @@
   <path d="M600 356 l0 96 M552 404 l96 0" stroke="#fbbf24" stroke-width="7" stroke-linecap="round"/>
   <circle cx="600" cy="404" r="26" fill="#fbbf24"/>
   <circle cx="600" cy="404" r="12" fill="#0f172a"/>
-  <text x="600" y="642" font-family="Segoe UI, system-ui, sans-serif" font-size="64" font-weight="300" fill="#ffffff" text-anchor="middle" letter-spacing="4">TOWING &amp; EMERGENCY DISPATCH</text>
-  <text x="600" y="696" font-family="Segoe UI, system-ui, sans-serif" font-size="30" font-weight="400" fill="#fde68a" text-anchor="middle" letter-spacing="7">NEAREST-DRIVER MATCHING</text>
+  <text x="600" y="616" font-family="Segoe UI, system-ui, sans-serif" font-size="64" font-weight="300" fill="#ffffff" text-anchor="middle" letter-spacing="4">TOWING &amp;</text>
+  <text x="600" y="700" font-family="Segoe UI, system-ui, sans-serif" font-size="64" font-weight="300" fill="#ffffff" text-anchor="middle" letter-spacing="4">EMERGENCY DISPATCH</text>
+  <text x="600" y="762" font-family="Segoe UI, system-ui, sans-serif" font-size="30" font-weight="400" fill="#fde68a" text-anchor="middle" letter-spacing="7">NEAREST-DRIVER MATCHING</text>
 </svg>
