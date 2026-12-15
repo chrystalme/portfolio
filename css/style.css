@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 /*!
  * Bootstrap v5.0.0-beta3 (https://getbootstrap.com/)
  * Copyright 2011-2021 The Bootstrap Authors
@@ -8353,7 +8352,6 @@ textarea.form-control-lg {
 
   .d-print-none {
     display: none !important; } }
-=======
 *,
 ::before,
 ::after {
@@ -8824,6 +8822,7 @@ nav-logo {
   .article {
     align-items: stretch; }
   .article img {
+    flex: 0 0 50%;
     width: 50%;
     align-self: stretch;
     margin: 0;

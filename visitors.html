@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Visitor analytics</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #172b4d;
+        --muted: #64748b;
+        --accent: #3843a8;
+        --accent-soft: #e8eaf6;
+        --bg: #f4f2ee;
+        --card: #ffffff;
+        --line: #e2e8f0;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Poppins", sans-serif;
+        font-size: 14px;
+        line-height: 1.5;
+        color: var(--ink);
+        background: var(--bg);
+        min-height: 100vh;
+      }
+      .wrap {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 28px 20px 64px;
+      }
+      .topbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 22px;
+      }
+      h1 {
+        font-size: 24px;
+        font-weight: 600;
+        margin: 0;
+      }
+      .sub {
+        color: var(--muted);
+        font-size: 12px;
+        margin-top: 2px;
+      }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+      .seg {
+        display: inline-flex;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 3px;
+      }
+      .seg button {
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 500;
+        padding: 6px 12px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      .seg button.active {
+        background: var(--accent);
+        color: #fff;
+      }
+      .btn {
+        border: 1px solid var(--line);
+        background: #fff;
+        color: var(--ink);
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 500;
+        padding: 8px 14px;
+        border-radius: 10px;
+        cursor: pointer;
+      }
+      .btn:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      .btn-primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+      .btn-primary:hover {
+        background: #2c3690;
+        color: #fff;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 18px;
+      }
+      .grid-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+      .stat .label {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        font-weight: 500;
+      }
+      .stat .value {
+        font-size: 28px;
+        font-weight: 600;
+        line-height: 1.2;
+        margin-top: 4px;
+      }
+      .stat .hint {
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .panel-title {
+        font-size: 14px;
+        font-weight: 600;
+        margin: 0 0 12px;
+      }
+      .wide {
+        margin-bottom: 16px;
+      }
+      .chart {
+        width: 100%;
+        height: 220px;
+        display: block;
+      }
+      .chart text {
+        font-family: "Poppins", sans-serif;
+        font-size: 10px;
+        fill: var(--muted);
+      }
+      .grid-lists {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 16px;
+        margin-bottom: 16px;
+      }
+      .list-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 10px;
+        align-items: center;
+        padding: 6px 0;
+        border-bottom: 1px solid #f1f5f9;
+        font-size: 13px;
+      }
+      .list-row:last-child {
+        border-bottom: 0;
+      }
+      .list-name {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .list-count {
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+        font-size: 12px;
+      }
+      .bar {
+        height: 4px;
+        background: var(--accent-soft);
+        border-radius: 4px;
+        overflow: hidden;
+        margin-top: 4px;
+      }
+      .bar > span {
+        display: block;
+        height: 100%;
+        background: var(--accent);
+        border-radius: 4px;
+      }
+      .empty {
+        color: var(--muted);
+        font-size: 12px;
+        padding: 8px 0;
+      }
+      .table-wrap {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+      }
+      th {
+        text-align: left;
+        font-weight: 500;
+        color: var(--muted);
+        border-bottom: 1px solid var(--line);
+        padding: 8px 10px 8px 0;
+        white-space: nowrap;
+      }
+      td {
+        border-bottom: 1px solid #f1f5f9;
+        padding: 8px 10px 8px 0;
+        white-space: nowrap;
+      }
+      td.path {
+        max-width: 240px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .login {
+        max-width: 400px;
+        margin: 10vh auto 0;
+        text-align: left;
+      }
+      .login h1 {
+        font-size: 22px;
+        margin-bottom: 4px;
+      }
+      .login input {
+        width: 100%;
+        font-family: inherit;
+        font-size: 14px;
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        margin: 14px 0 10px;
+        outline: none;
+      }
+      .login input:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(56, 67, 168, 0.15);
+      }
+      .error {
+        color: #b42318;
+        font-size: 12px;
+        min-height: 18px;
+        margin-top: 6px;
+      }
+      .footnote {
+        color: var(--muted);
+        font-size: 11px;
+        margin-top: 18px;
+        text-align: center;
+      }
+      .hidden {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <section id="login" class="card login">
+        <h1>Visitor analytics</h1>
+        <p class="sub">Private page. Enter the access key to continue.</p>
+        <form id="login-form" autocomplete="off">
+          <input
+            id="key-input"
+            type="password"
+            placeholder="Access key"
+            aria-label="Access key"
+            autocomplete="current-password"
+          />
+          <button class="btn btn-primary" type="submit" style="width: 100%">Unlock</button>
+          <div id="login-error" class="error" role="alert"></div>
+        </form>
+      </section>
+
+      <section id="app" class="hidden">
+        <div class="topbar">
+          <div>
+            <h1>Visitor analytics</h1>
+            <div class="sub" id="generated"></div>
+          </div>
+          <div class="controls">
+            <div class="seg" id="range">
+              <button data-days="7">7 days</button>
+              <button data-days="30" class="active">30 days</button>
+              <button data-days="90">90 days</button>
+            </div>
+            <button class="btn" id="refresh">Refresh</button>
+            <button class="btn" id="lock">Lock</button>
+          </div>
+        </div>
+
+        <div class="grid-stats" id="stats"></div>
+
+        <div class="card wide">
+          <h2 class="panel-title">Visits per day</h2>
+          <svg class="chart" id="chart" role="img" aria-label="Visits per day chart"></svg>
+        </div>
+
+        <div class="grid-lists">
+          <div class="card">
+            <h2 class="panel-title">Top pages</h2>
+            <div id="paths"></div>
+          </div>
+          <div class="card">
+            <h2 class="panel-title">Referrers</h2>
+            <div id="referrers"></div>
+          </div>
+          <div class="card">
+            <h2 class="panel-title">Countries</h2>
+            <div id="countries"></div>
+          </div>
+          <div class="card">
+            <h2 class="panel-title">Browsers</h2>
+            <div id="browsers"></div>
+          </div>
+          <div class="card">
+            <h2 class="panel-title">Operating systems</h2>
+            <div id="os"></div>
+          </div>
+          <div class="card">
+            <h2 class="panel-title">Devices</h2>
+            <div id="devices"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="panel-title">Recent visits</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Path</th>
+                  <th>Referrer</th>
+                  <th>Country</th>
+                  <th>Device</th>
+                  <th>Browser</th>
+                  <th>OS</th>
+                </tr>
+              </thead>
+              <tbody id="recent"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="footnote">
+          No cookies. IPs are hashed with a daily rotating salt and never stored. This page is
+          unlisted and protected by a server-side key.
+        </div>
+      </section>
+    </div>
+
+    <script src="js/analytics-config.js"></script>
+    <script>
+      (function () {
+        var cfg = window.PORTFOLIO_ANALYTICS || {};
+        var endpoint = (cfg.endpoint || "").replace(/\/$/, "");
+        var KEY_STORAGE = "portfolio_stats_key";
+        var state = { days: 30, key: "", data: null, timer: null };
+
+        var $ = function (id) {
+          return document.getElementById(id);
+        };
+
+        function el(tag, cls, text) {
+          var node = document.createElement(tag);
+          if (cls) node.className = cls;
+          if (text !== undefined && text !== null) node.textContent = String(text);
+          return node;
+        }
+
+        function regionName(code) {
+          if (!code || code === "Unknown") return "Unknown";
+          try {
+            var names = new Intl.DisplayNames(["en"], { type: "region" });
+            return names.of(code) || code;
+          } catch (e) {
+            return code;
+          }
+        }
+
+        function fmtDay(day) {
+          var parts = String(day).split("-");
+          var d = new Date(Date.UTC(+parts[0], +parts[1] - 1, +parts[2]));
+          return d.toLocaleDateString("en", { month: "short", day: "numeric", timeZone: "UTC" });
+        }
+
+        function showLogin(message) {
+          $("app").classList.add("hidden");
+          $("login").classList.remove("hidden");
+          $("login-error").textContent = message || "";
+          $("key-input").focus();
+        }
+
+        function showApp() {
+          $("login").classList.add("hidden");
+          $("app").classList.remove("hidden");
+        }
+
+        function setStat(label, value, hint) {
+          var card = el("div", "card stat");
+          card.appendChild(el("div", "label", label));
+          card.appendChild(el("div", "value", value));
+          if (hint) card.appendChild(el("div", "hint", hint));
+          return card;
+        }
+
+        function renderStats(d) {
+          var t = d.totals;
+          var box = $("stats");
+          box.textContent = "";
+          box.appendChild(setStat("Today", t.todayViews, t.todayUniques + " unique"));
+          box.appendChild(setStat("Last " + d.days + " days", t.views, t.uniques + " unique"));
+          box.appendChild(setStat("All time", t.allTimeViews, t.allTimeUniques + " unique"));
+        }
+
+        function renderChart(d) {
+          var svg = $("chart");
+          var ns = "http://www.w3.org/2000/svg";
+          while (svg.firstChild) svg.removeChild(svg.firstChild);
+          var W = 960,
+            H = 220,
+            padL = 36,
+            padR = 12,
+            padT = 14,
+            padB = 26;
+          svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+          svg.setAttribute("preserveAspectRatio", "none");
+
+          var byDay = {};
+          (d.daily || []).forEach(function (r) {
+            byDay[r.day] = r;
+          });
+          var days = [];
+          var now = new Date();
+          var end = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+          for (var i = d.days - 1; i >= 0; i--) {
+            var dt = new Date(end - i * 86400000);
+            var key = dt.toISOString().slice(0, 10);
+            days.push(byDay[key] || { day: key, views: 0, uniques: 0 });
+          }
+          var max = Math.max(1, Math.max.apply(null, days.map(function (r) { return r.views; })));
+          var plotW = W - padL - padR;
+          var plotH = H - padT - padB;
+          var step = plotW / days.length;
+          var barW = Math.max(1.5, Math.min(18, step * 0.62));
+
+          // horizontal grid lines
+          for (var g = 0; g <= 3; g++) {
+            var gy = padT + (plotH * g) / 3;
+            var line = document.createElementNS(ns, "line");
+            line.setAttribute("x1", padL);
+            line.setAttribute("x2", W - padR);
+            line.setAttribute("y1", gy);
+            line.setAttribute("y2", gy);
+            line.setAttribute("stroke", "#eef2f7");
+            line.setAttribute("stroke-width", "1");
+            svg.appendChild(line);
+            var tick = document.createElementNS(ns, "text");
+            tick.setAttribute("x", padL - 6);
+            tick.setAttribute("y", gy + 3);
+            tick.setAttribute("text-anchor", "end");
+            tick.textContent = String(Math.round(max * (1 - g / 3)));
+            svg.appendChild(tick);
+          }
+
+          var labelEvery = Math.ceil(days.length / 7);
+          days.forEach(function (r, idx) {
+            var h = (r.views / max) * plotH;
+            var x = padL + idx * step + (step - barW) / 2;
+            var y = padT + plotH - h;
+            var rect = document.createElementNS(ns, "rect");
+            rect.setAttribute("x", x.toFixed(2));
+            rect.setAttribute("y", y.toFixed(2));
+            rect.setAttribute("width", barW.toFixed(2));
+            rect.setAttribute("height", Math.max(h, r.views > 0 ? 1 : 0).toFixed(2));
+            rect.setAttribute("rx", "1.5");
+            rect.setAttribute("fill", r.views > 0 ? "#3843a8" : "#e8eaf6");
+            var title = document.createElementNS(ns, "title");
+            title.textContent = r.day + ": " + r.views + " views, " + r.uniques + " unique";
+            rect.appendChild(title);
+            svg.appendChild(rect);
+
+            if (idx % labelEvery === 0 || idx === days.length - 1) {
+              var lab = document.createElementNS(ns, "text");
+              lab.setAttribute("x", (padL + idx * step + step / 2).toFixed(1));
+              lab.setAttribute("y", H - 8);
+              lab.setAttribute("text-anchor", "middle");
+              lab.textContent = fmtDay(r.day);
+              svg.appendChild(lab);
+            }
+          });
+        }
+
+        function renderList(id, rows, opts) {
+          var box = $(id);
+          box.textContent = "";
+          if (!rows || !rows.length) {
+            box.appendChild(el("div", "empty", "No data yet"));
+            return;
+          }
+          var max = Math.max.apply(null, rows.map(function (r) { return r.views || 0; })) || 1;
+          rows.forEach(function (r) {
+            var wrap = el("div", "list-row");
+            var left = el("div");
+            var name = opts && opts.format ? opts.format(r.name) : r.name || "Unknown";
+            left.appendChild(el("div", "list-name", name));
+            var bar = el("div", "bar");
+            var fill = el("span");
+            fill.style.width = Math.max(2, ((r.views || 0) / max) * 100) + "%";
+            bar.appendChild(fill);
+            left.appendChild(bar);
+            wrap.appendChild(left);
+            var count = (r.views || 0) + (r.uniques !== undefined ? " · " + r.uniques + " uniq" : "");
+            wrap.appendChild(el("div", "list-count", count));
+            box.appendChild(wrap);
+          });
+        }
+
+        function renderRecent(rows) {
+          var body = $("recent");
+          body.textContent = "";
+          if (!rows || !rows.length) {
+            var tr = document.createElement("tr");
+            var td = document.createElement("td");
+            td.colSpan = 7;
+            td.className = "empty";
+            td.textContent = "No visits recorded yet";
+            tr.appendChild(td);
+            body.appendChild(tr);
+            return;
+          }
+          rows.forEach(function (r) {
+            var tr = document.createElement("tr");
+            var when = new Date(r.ts * 1000).toLocaleString("en", {
+              month: "short",
+              day: "numeric",
+              hour: "2-digit",
+              minute: "2-digit",
+            });
+            var cells = [
+              when,
+              r.path || "/",
+              r.referrer || "Direct",
+              r.country ? regionName(r.country) : "Unknown",
+              r.device || "-",
+              r.browser || "-",
+              r.os || "-",
+            ];
+            cells.forEach(function (c, idx) {
+              var td = document.createElement("td");
+              if (idx === 1) td.className = "path";
+              td.textContent = c;
+              tr.appendChild(td);
+            });
+            body.appendChild(tr);
+          });
+        }
+
+        function render(d) {
+          state.data = d;
+          var gen = new Date(d.generatedAt * 1000);
+          $("generated").textContent =
+            "Updated " + gen.toLocaleTimeString("en", { hour: "2-digit", minute: "2-digit" });
+          renderStats(d);
+          renderChart(d);
+          renderList("paths", d.topPaths);
+          renderList("referrers", d.topReferrers);
+          renderList("countries", d.countries, { format: regionName });
+          renderList("browsers", d.browsers);
+          renderList("os", d.os);
+          renderList("devices", d.devices);
+          renderRecent(d.recent);
+        }
+
+        function load() {
+          if (!endpoint || endpoint.indexOf("YOUR-SUBDOMAIN") !== -1) {
+            showLogin("Analytics endpoint is not configured yet (js/analytics-config.js).");
+            return;
+          }
+          fetch(endpoint + "/api/stats?days=" + state.days, {
+            headers: { Authorization: "Bearer " + state.key },
+            cache: "no-store",
+          })
+            .then(function (res) {
+              if (res.status === 401) {
+                sessionStorage.removeItem(KEY_STORAGE);
+                state.key = "";
+                showLogin("Invalid access key.");
+                return null;
+              }
+              if (!res.ok) throw new Error("Request failed");
+              return res.json();
+            })
+            .then(function (data) {
+              if (!data) return;
+              showApp();
+              render(data);
+            })
+            .catch(function () {
+              if (state.key) {
+                showLogin("Could not reach the analytics service. Try again.");
+              }
+            });
+        }
+
+        $("login-form").addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          var key = $("key-input").value.trim();
+          if (!key) {
+            $("login-error").textContent = "Enter the access key.";
+            return;
+          }
+          state.key = key;
+          sessionStorage.setItem(KEY_STORAGE, key);
+          $("login-error").textContent = "";
+          load();
+        });
+
+        $("range").addEventListener("click", function (ev) {
+          var btn = ev.target.closest("button[data-days]");
+          if (!btn) return;
+          state.days = parseInt(btn.getAttribute("data-days"), 10);
+          Array.prototype.forEach.call($("range").children, function (b) {
+            b.classList.toggle("active", b === btn);
+          });
+          load();
+        });
+
+        $("refresh").addEventListener("click", load);
+        $("lock").addEventListener("click", function () {
+          sessionStorage.removeItem(KEY_STORAGE);
+          state.key = "";
+          state.data = null;
+          $("key-input").value = "";
+          showLogin("");
+        });
+
+        var saved = sessionStorage.getItem(KEY_STORAGE);
+        if (saved) {
+          state.key = saved;
+          load();
+        } else {
+          if (!endpoint || endpoint.indexOf("YOUR-SUBDOMAIN") !== -1) {
+            showLogin("Analytics endpoint is not configured yet (js/analytics-config.js).");
+          } else {
+            showLogin("");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

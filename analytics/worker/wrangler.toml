@@ -1,0 +1,16 @@
+name = "portfolio-analytics"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "portfolio-analytics"
+database_id = "REPLACE_WITH_DATABASE_ID"
+
+[vars]
+# Add every origin allowed to call /api/track and /api/stats (comma separated, no trailing slash).
+ALLOWED_ORIGINS = "https://maliezechrys.netlify.app,https://chrystalme.github.io,http://127.0.0.1:8765,http://localhost:8765"
+
+# Secrets (never commit values):
+#   wrangler secret put STATS_KEY
+#   wrangler secret put VISITOR_SALT
