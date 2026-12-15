@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="GCP networking workshop project cover">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.45" r="0.5">
+      <stop offset="0" stop-color="#60a5fa" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#60a5fa" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <rect width="1200" height="900" fill="url(#glow)"/>
+  <g stroke="#60a5fa" stroke-width="5" fill="none" opacity="0.75" stroke-linecap="round">
+    <path d="M570 340 L460 382"/>
+    <path d="M630 340 L740 382"/>
+    <path d="M450 430 L600 466"/>
+    <path d="M750 430 L600 466"/>
+    <path d="M660 490 L762 490"/>
+  </g>
+  <g stroke="#60a5fa" stroke-width="5" fill="none">
+    <rect x="536" y="290" width="128" height="50" rx="10"/>
+    <rect x="392" y="382" width="118" height="48" rx="10"/>
+    <rect x="690" y="382" width="118" height="48" rx="10"/>
+    <rect x="540" y="466" width="120" height="48" rx="10"/>
+    <ellipse cx="802" cy="474" rx="44" ry="15"/>
+    <path d="M758 474 v46 M846 474 v46 M758 520 a44 15 0 0 0 88 0"/>
+  </g>
+  <g fill="#60a5fa" opacity="0.85">
+    <circle cx="600" cy="315" r="8"/>
+    <circle cx="451" cy="406" r="8"/>
+    <circle cx="749" cy="406" r="8"/>
+    <circle cx="600" cy="490" r="8"/>
+  </g>
+  <text x="600" y="640" font-family="Segoe UI, system-ui, sans-serif" font-size="54" font-weight="300" fill="#ffffff" text-anchor="middle" letter-spacing="3">GCP NETWORKING WORKSHOP</text>
+  <text x="600" y="694" font-family="Segoe UI, system-ui, sans-serif" font-size="28" font-weight="400" fill="#bfdbfe" text-anchor="middle" letter-spacing="4">VPC · CLOUD NAT · LOAD BALANCING</text>
+</svg>

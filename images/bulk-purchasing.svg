@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Bulk purchasing platform project cover">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#312e81"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.45" r="0.5">
+      <stop offset="0" stop-color="#818cf8" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#818cf8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <rect width="1200" height="900" fill="url(#glow)"/>
+  <g stroke="#818cf8" stroke-width="4" fill="none" opacity="0.8">
+    <line x1="500" y1="352" x2="600" y2="332"/>
+    <line x1="600" y1="332" x2="700" y2="352"/>
+  </g>
+  <g stroke="#818cf8" stroke-width="5" fill="none">
+    <circle cx="500" cy="352" r="20"/>
+    <circle cx="600" cy="326" r="24"/>
+    <circle cx="700" cy="352" r="20"/>
+  </g>
+  <g stroke="#818cf8" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M432 408 h64 l36 138 h254 l34 -104 h-300"/>
+    <rect x="556" y="462" width="52" height="46" rx="6"/>
+    <rect x="620" y="446" width="58" height="62" rx="6"/>
+    <circle cx="570" cy="580" r="20"/>
+    <circle cx="712" cy="580" r="20"/>
+  </g>
+  <text x="600" y="640" font-family="Segoe UI, system-ui, sans-serif" font-size="54" font-weight="300" fill="#ffffff" text-anchor="middle" letter-spacing="3">BULK PURCHASING PLATFORM</text>
+  <text x="600" y="694" font-family="Segoe UI, system-ui, sans-serif" font-size="28" font-weight="400" fill="#c7d2fe" text-anchor="middle" letter-spacing="4">REAL-TIME CART · CHAT · POSTGRES</text>
+</svg>
