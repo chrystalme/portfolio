@@ -5,7 +5,7 @@ compatibility_date = "2026-12-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "portfolio-analytics"
-database_id = "REPLACE_WITH_DATABASE_ID"
+database_id = "44c72487-4548-4202-814a-d96b011a3110"
 
 [vars]
 # Add every origin allowed to call /api/track and /api/stats (comma separated, no trailing slash).

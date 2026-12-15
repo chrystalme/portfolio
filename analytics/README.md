@@ -17,34 +17,35 @@ daily (`SHA-256(VISITOR_SALT | day | IP | UA)`), so the same device counts once 
 cannot be tracked across days. Bots and privacy signals (Global Privacy Control / Do Not
 Track) are skipped.
 
-## Deploy (one time)
+## Live deployment
 
-Requires a free Cloudflare account and Wrangler. Note: local `node` on this Mac is currently
-broken (missing libllhttp), `bun` works: run the commands with `bunx wrangler ...`.
+- Worker: `https://portfolio-analytics.maliezechrys.workers.dev`
+- Account: `afam.ifeanyi@gmail.com` (`6b91e526b7d811fac1413e93c7f3d3a8`), subdomain `maliezechrys`
+- D1: `portfolio-analytics` (`44c72487-4548-4202-814a-d96b011a3110`), schema applied
+- Secrets `STATS_KEY` and `VISITOR_SALT` are set on the Worker; the dashboard key is the
+  `STATS_KEY` value (not stored in this repo — rotate with `wrangler secret put STATS_KEY`)
+- CORS allows `https://maliezechrys.netlify.app` plus localhost for testing
+
+## Redeploy
 
 ```bash
 cd analytics/worker
-bunx wrangler login
-bunx wrangler d1 create portfolio-analytics     # copy database_id into wrangler.toml
-bunx wrangler d1 execute portfolio-analytics --remote --file=./schema.sql
-bunx wrangler secret put STATS_KEY             # the key you type on visitors.html
-bunx wrangler secret put VISITOR_SALT          # random string: openssl rand -hex 32
-bunx wrangler deploy                           # prints https://portfolio-analytics.<sub>.workers.dev
+npx wrangler deploy
 ```
 
-Then set that URL in `js/analytics-config.js` (`endpoint`) and redeploy the site.
+`wrangler.toml` already carries the database id. To re-apply the schema to a fresh database:
+`npx wrangler d1 execute portfolio-analytics --remote --file=./schema.sql`.
 
-CORS origins live in `wrangler.toml` under `ALLOWED_ORIGINS`; the current site is
-`https://maliezechrys.netlify.app` (plus localhost for testing).
+CORS origins live in `analytics/worker/wrangler.toml` under `ALLOWED_ORIGINS` (or on the
+Worker's plain-text bindings); update the site URL there if the domain changes.
 
 ## Local development
 
 ```bash
 cd analytics/worker
-bunx wrangler d1 execute portfolio-analytics --local --file=./schema.sql
-echo 'STATS_KEY="dev-key"' > .dev.vars
-echo 'VISITOR_SALT="dev-salt"' >> .dev.vars
-bunx wrangler dev --port 8787
+npx wrangler d1 execute portfolio-analytics --local --file=./schema.sql
+printf 'STATS_KEY="dev-key"\nVISITOR_SALT="dev-salt"\n' > .dev.vars
+npx wrangler dev --port 8787
 ```
 
 `js/analytics-config.js` can temporarily point to `http://127.0.0.1:8787`.

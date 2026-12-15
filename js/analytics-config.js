@@ -1,7 +1,7 @@
 /* Portfolio analytics config.
- * After deploying analytics/worker, replace the endpoint below with your worker URL.
- * While it still contains YOUR-SUBDOMAIN the tracker stays silent.
+ * Worker: analytics/worker (Cloudflare Worker + D1), deployed at the URL below.
+ * Used by js/tracker.js and the unlisted visitors.html dashboard.
  */
 window.PORTFOLIO_ANALYTICS = {
-  endpoint: "https://portfolio-analytics.YOUR-SUBDOMAIN.workers.dev",
+  endpoint: "https://portfolio-analytics.maliezechrys.workers.dev",
 };
