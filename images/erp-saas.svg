@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="ERP SaaS platform project cover">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#431407"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.45" r="0.5">
+      <stop offset="0" stop-color="#fb923c" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#fb923c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <rect width="1200" height="900" fill="url(#glow)"/>
+  <g stroke="#fb923c" stroke-width="5" fill="none">
+    <rect x="420" y="286" width="360" height="262" rx="18"/>
+    <line x1="420" y1="342" x2="780" y2="342"/>
+    <line x1="500" y1="342" x2="500" y2="548"/>
+    <rect x="530" y="368" width="92" height="66" rx="10"/>
+    <rect x="648" y="368" width="92" height="66" rx="10"/>
+    <rect x="530" y="456" width="92" height="66" rx="10"/>
+    <rect x="648" y="456" width="92" height="66" rx="10"/>
+  </g>
+  <g fill="#fb923c" opacity="0.85">
+    <circle cx="442" cy="314" r="6"/>
+    <circle cx="464" cy="314" r="6"/>
+    <circle cx="486" cy="314" r="6"/>
+    <rect x="548" y="444" width="56" height="6" rx="3"/>
+    <rect x="666" y="390" width="56" height="6" rx="3"/>
+    <rect x="666" y="408" width="36" height="6" rx="3"/>
+    <rect x="548" y="478" width="56" height="6" rx="3"/>
+    <rect x="666" y="478" width="42" height="6" rx="3"/>
+  </g>
+  <g stroke="#fb923c" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.85">
+    <path d="M548 408 l14 -16 l12 10 l18 -22 l16 14 l14 -18"/>
+    <line x1="548" y1="500" x2="604" y2="500" opacity="0.6"/>
+  </g>
+  <text x="600" y="640" font-family="Segoe UI, system-ui, sans-serif" font-size="60" font-weight="300" fill="#ffffff" text-anchor="middle" letter-spacing="4">ERP SAAS PLATFORM</text>
+  <text x="600" y="694" font-family="Segoe UI, system-ui, sans-serif" font-size="27" font-weight="400" fill="#fed7aa" text-anchor="middle" letter-spacing="4">C# / .NET 8 · SQL SERVER · NEXT.JS 14</text>
+</svg>
